@@ -22,5 +22,5 @@ RUN python manage.py collectstatic --noinput
 # Exposer le port 8000
 EXPOSE 8000
 
-# Commande pour démarrer l'application avec gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "course_service.wsgi:application"]
+# Script de démarrage qui exécute les migrations puis lance gunicorn
+CMD python manage.py migrate && gunicorn --bind 0.0.0.0:8000 --workers 2 course_service.wsgi:application
